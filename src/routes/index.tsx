@@ -88,7 +88,7 @@ function Index() {
           height={1088}
           className="absolute inset-0 -z-20 size-full object-cover object-right"
         />
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/80 to-transparent md:via-background/40" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/60 to-background/10 md:via-background/40 md:to-transparent" />
         <div className="mx-auto max-w-7xl px-4 py-20 sm:py-28 lg:py-36">
           <div className="max-w-xl">
             <p className="text-sm uppercase tracking-[0.3em] text-primary">Accessories Boutique</p>

@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Public product reads go through `src/lib/products.functions.ts` (server function, publishable-key client); signed-in and owner data is read in the browser with the Supabase client under RLS. Why: storefront pages render on the server, while sessions live in the browser.
+- Orders are created only through the `place_order` database function. Why: it re-prices from the database, checks and reduces stock, and assigns the order ID in one transaction.
+- Owner access is the `admin` role in `user_roles`, granted by a signup trigger to emails listed in `owner_emails`; pages under `src/routes/_admin/` gate on `has_role`. Why: roles must never come from client state or profile data.
+- Sales figures are computed by pure functions in `src/lib/analytics.ts` from real orders (weeks start Monday); never add placeholder numbers. Tests live in `src/test/`.
+- Product photos uploaded by the owner go to the private `product-images` bucket and are stored as long-lived signed URLs. Why: the workspace blocks public buckets.
+- Storefront pages wrap content in `StoreLayout`; dashboard pages render inside the `_admin` shell. Colours, fonts and gradients come from tokens in `src/styles.css`.
+- Currency formatting and category definitions live in `src/lib/catalog.ts`.

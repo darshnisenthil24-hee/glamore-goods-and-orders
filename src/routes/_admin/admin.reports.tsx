@@ -121,7 +121,7 @@ function Reports() {
                   <XAxis dataKey="label" tickLine={false} axisLine={false} interval="preserveStartEnd" />
                   <YAxis tickLine={false} axisLine={false} width={56} tickFormatter={(v: number) => `₹${v}`} />
                   <ChartTooltip content={<ChartTooltipContent />} />
-                  <Bar dataKey="revenue" fill="var(--color-revenue)" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="revenue" fill="var(--color-revenue)" radius={[6, 6, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ChartContainer>
             </Panel>
@@ -129,17 +129,17 @@ function Reports() {
             <Panel title={`Compared with ${meta.previous}`}>
               <dl className="space-y-4 text-sm">
                 <div className="flex items-center justify-between">
-                  <dt className="capitalize text-muted-foreground">{meta.current}</dt>
+                  <dt className="text-muted-foreground first-letter:uppercase">{meta.current}</dt>
                   <dd className="text-right">
                     <span className="block text-lg font-medium tabular-nums">{formatPrice(report.revenue)}</span>
-                    <span className="text-xs text-muted-foreground">{report.orderCount} orders</span>
+                    <span className="text-xs text-muted-foreground">{report.orderCount} {report.orderCount === 1 ? "order" : "orders"}</span>
                   </dd>
                 </div>
                 <div className="flex items-center justify-between border-t border-border pt-4">
-                  <dt className="capitalize text-muted-foreground">{meta.previous}</dt>
+                  <dt className="text-muted-foreground first-letter:uppercase">{meta.previous}</dt>
                   <dd className="text-right">
                     <span className="block text-lg font-medium tabular-nums">{formatPrice(report.previousRevenue)}</span>
-                    <span className="text-xs text-muted-foreground">{report.previousOrderCount} orders</span>
+                    <span className="text-xs text-muted-foreground">{report.previousOrderCount} {report.previousOrderCount === 1 ? "order" : "orders"}</span>
                   </dd>
                 </div>
                 <div className="flex items-center justify-between border-t border-border pt-4">
